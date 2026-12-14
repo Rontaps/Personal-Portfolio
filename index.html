@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ron Angielo Taping – Portfolio</title>
+<meta name="claude:search" content="Personal portfolio of Ron Angielo Taping, a third-year student seeking internship and OJT opportunities. Sections: hero, about, skills, education, experience, filterable projects, social links, resume button and an email contact form. Blue design with a dark mode toggle.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f6f9;--surface:#fff;--ink:#14202e;--muted:#53647a;--accent:#1f5fbf;--accent-ink:#fff;
+  --line:#d5dde7;--hero:#14304f;--hero-ink:#f3f6f9;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0d1520;--surface:#152233;--ink:#e8eef5;--muted:#9fb0c4;--accent:#6aa5f5;--accent-ink:#0d1520;
+  --line:#27384d;--hero:#0a2441;--hero-ink:#e8eef5}}
+:root[data-theme="dark"]{
+  --bg:#0d1520;--surface:#152233;--ink:#e8eef5;--muted:#9fb0c4;--accent:#6aa5f5;--accent-ink:#0d1520;
+  --line:#27384d;--hero:#0a2441;--hero-ink:#e8eef5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 "Hanken Grotesk",system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 1.25rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--hero);color:var(--hero-ink)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-top:.8rem;padding-bottom:.8rem}
+nav strong{font-family:Fraunces,Georgia,serif;font-size:1.1rem}
+nav ul{display:flex;gap:1.1rem;list-style:none;margin:0;padding:0}
+nav a{color:var(--hero-ink);text-decoration:none;font-weight:500}
+nav a:hover{text-decoration:underline}
+.tools{display:flex;gap:.5rem}
+.icon-btn{background:transparent;color:var(--hero-ink);border:1px solid currentColor;border-radius:6px;padding:.35rem .7rem;font:inherit;font-weight:500;cursor:pointer}
+#menuBtn{display:none}
+
+/* hero */
+.hero{background:var(--hero);color:var(--hero-ink);padding:3.5rem 0 5rem}
+.hero .wrap{display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center}
+.hero h1{font-size:clamp(2.5rem,8vw,5rem);font-weight:800;letter-spacing:-.02em}
+.title{font-size:1.3rem;font-weight:700;margin:.8rem 0 0;color:#9cc3f7}
+.hero p{max-width:34rem;font-size:1.15rem;margin:1rem 0 2rem;opacity:.92}
+.avatar{width:190px;height:190px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font:800 4rem Fraunces,Georgia,serif;border:6px solid rgba(255,255,255,.25)}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:.8rem 1.4rem;border-radius:6px;font:700 1rem "Hanken Grotesk",sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor;margin-left:.5rem}
+
+section{padding:4rem 0}
+section.alt{background:var(--surface);border-block:1px solid var(--line)}
+h2{font-size:2rem;margin-bottom:1.5rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
+h3{font-size:1.2rem;margin-bottom:.5rem}
+.muted{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:0;list-style:none}
+.chips li{background:var(--bg);border:1px solid var(--line);padding:.35rem .85rem;border-radius:999px;font-weight:500}
+.alt .chips li{background:var(--bg)}
+
+/* timeline items */
+.item{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:1.2rem 1.4rem}
+.alt .item{background:var(--bg)}
+.item p{margin:.3rem 0 0}
+.item .when{color:var(--muted);font-size:.95rem}
+.item ul{margin:.5rem 0 0;padding-left:1.2rem}
+
+/* projects */
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.filters button{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:.4rem 1rem;font:500 1rem "Hanken Grotesk",sans-serif;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.25rem}
+.project{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.4rem;display:flex;flex-direction:column;gap:.7rem}
+.project[hidden]{display:none}
+.project p{margin:0;color:var(--muted)}
+.project .links{margin-top:auto;display:flex;gap:1rem;font-weight:700}
+
+/* social */
+.social{display:flex;flex-wrap:wrap;gap:.75rem}
+.social a{background:var(--surface);border:1px solid var(--line);color:var(--ink);padding:.7rem 1.2rem;border-radius:8px;text-decoration:none;font-weight:700}
+.social a:hover{border-color:var(--accent);color:var(--accent)}
+
+/* contact */
+form{display:grid;gap:1rem}
+label{font-weight:700;display:grid;gap:.35rem}
+input,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.7rem .8rem;width:100%}
+textarea{min-height:9rem;resize:vertical}
+#status{margin:0;font-weight:500;color:var(--muted)}
+footer{padding:1.5rem 0;text-align:center;color:var(--muted);font-size:.95rem}
+
+@media (max-width:760px){
+  #menuBtn{display:inline-block}
+  nav ul{display:none;position:absolute;left:0;right:0;top:100%;background:var(--hero);flex-direction:column;padding:1rem 1.25rem;gap:.8rem}
+  nav ul.open{display:flex}
+  .hero .wrap,.two{grid-template-columns:1fr}
+  .avatar{width:130px;height:130px;font-size:2.8rem;order:-1}
+  .btn.ghost{margin:.6rem 0 0}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <strong>R. A. Taping</strong>
+    <ul id="menu">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="tools">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle dark mode">Dark mode</button>
+      <button class="icon-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="wrap">
+    <div>
+      <h1>Ron Angielo Taping</h1>
+      <p class="title">Aspiring Web Developer · 3rd Year Student</p>
+      <p>I'm a third-year student who enjoys turning ideas into clean, working websites. I'm looking for an internship or OJT where I can learn and contribute.</p>
+      <a class="btn" href="#contact">Hire me or say hello</a>
+      <a class="btn ghost" href="#projects">View projects</a>
+    </div>
+    <div class="avatar" aria-hidden="true">RT</div>
+  </div>
+</header>
+
+<main>
+  <section id="about">
+    <div class="wrap two">
+      <div>
+        <h2>About me</h2>
+        <p>Hi, I'm Ron. I'm a 3rd year student who likes solving problems, working with teammates, and picking up new skills. I enjoy building things people can actually use.</p>
+        <p class="muted">Edit this paragraph with a few sentences about your background.</p>
+      </div>
+      <div>
+        <h3>Career interests and goals</h3>
+        <ul>
+          <li>Complete my OJT or internship at a team that mentors students.</li>
+          <li>Grow into a front-end or full-stack developer.</li>
+          <li>Take on freelance projects for small businesses.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="alt">
+    <div class="wrap two">
+      <div>
+        <h2>Technical skills</h2>
+        <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript (learning)</li><li>Git and GitHub</li><li>Responsive design</li></ul>
+      </div>
+      <div>
+        <h2>Soft skills</h2>
+        <ul class="chips"><li>Communication</li><li>Teamwork</li><li>Problem solving</li><li>Time management</li><li>Willingness to learn</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <h2>Education</h2>
+      <div class="item">
+        <h3> College of Computing Education / Bachelor of Science Major in Information Technology</h3>
+        <p>University of Mindanao</p>
+        <p class="when">3rd year · Expected graduation: 20208</p>
+        <ul><li>Certification for Database ITS.</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="alt">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <div class="item">
+        <h3>Seeking internship / OJT opportunities</h3>
+        <p>I don't have professional work experience yet, and I'm eager to gain it. I'm open to internship, OJT, part-time and freelance roles.</p>
+        <p class="when">Add school organizations, volunteer work or academic projects here.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="web" aria-pressed="false">Web</button>
+        <button type="button" data-f="school" aria-pressed="false">School</button>
+      </div>
+      <div class="projects">
+        <article class="project" data-cat="web">
+          <h3>My Own Personal portfolio</h3>
+          <p>A responsive portfolio with dark mode, project filter and an email contact form.</p>
+          <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          <div class="links"><a href="https://github.com/" target="_blank" rel="noopener">GitHub</a><a href="#home">Live demo</a></div>
+        </article>
+        <article class="project" data-cat="school">
+          <h3>Gadget Management System</h3>
+          <p>A system built to organize and manage electronic gadgets.</p>
+          <ul class="chips"><li>Add tools</li></ul>
+          <div class="links"><a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></div>
+        </article>
+      
+      </div>
+    </div>
+  </section>
+
+  <section id="links" class="alt">
+    <div class="wrap">
+      <h2>Find me online</h2>
+      <div class="social">
+        <a href="http://github.com/Rontaps?tab=overview&from=2026-11-01&to=2026-11-30" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.facebook.com/ronangielo.taping" target="_blank" rel="noopener">Facebook</a>
+      </div>
+      <p class="muted">Replace each link with your own profile address.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap two">
+      <div>
+        <h2>Contact me</h2>
+        <p>Have an opportunity or a question? Fill in the form and your email app will open with the message ready to send.</p>
+        <p>Email: <a href="mailto:your.email@example.com">your.email@example.com</a></p>
+        <p><a class="btn" href="resume.pdf" download>Download my resume</a></p>
+        <p class="muted">Save your resume as <code>resume.pdf</code> in the same folder as this file.</p>
+      </div>
+      <form id="mailForm">
+        <label>Your name <input type="text" id="name" required autocomplete="name"></label>
+        <label>Your email <input type="email" id="from" required autocomplete="email"></label>
+        <label>Subject <input type="text" id="subject" required></label>
+        <label>Message <textarea id="message" required></textarea></label>
+        <button class="btn" type="submit">Send email</button>
+        <p id="status" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="yr">2026</span> Ron Angielo Taping</footer>
+
+<script>
+  // IMPORTANT: change this to your real email address
+  var MY_EMAIL = "your.email@example.com";
+
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  // mobile menu
+  var menu = document.getElementById("menu"), menuBtn = document.getElementById("menuBtn");
+  menuBtn.addEventListener("click", function () {
+    var open = menu.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", open);
+  });
+  menu.addEventListener("click", function () { menu.classList.remove("open"); menuBtn.setAttribute("aria-expanded", false); });
+
+  // dark mode
+  var root = document.documentElement, themeBtn = document.getElementById("themeBtn");
+  themeBtn.addEventListener("click", function () {
+    var dark = root.getAttribute("data-theme") === "dark" ||
+      (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
+    root.setAttribute("data-theme", dark ? "light" : "dark");
+  });
+
+  // project filter
+  var fbtns = document.querySelectorAll(".filters button"), cards = document.querySelectorAll(".project");
+  fbtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      fbtns.forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+      cards.forEach(function (c) { c.hidden = b.dataset.f !== "all" && c.dataset.cat !== b.dataset.f; });
+    });
+  });
+
+  // email form
+  document.getElementById("mailForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var body = document.getElementById("message").value + "\n\n— " +
+      document.getElementById("name").value + " (" + document.getElementById("from").value + ")";
+    document.getElementById("status").textContent = "Opening your email app…";
+    window.location.href = "mailto:" + MY_EMAIL + "?subject=" +
+      encodeURIComponent(document.getElementById("subject").value) + "&body=" + encodeURIComponent(body);
+  });
+</script>
+</body>
+</html>
